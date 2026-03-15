@@ -23,9 +23,9 @@ Move flat values from `HyGuns.Settings` into nested `Ammo`, `Fire`, and `Project
 ### What stays where it was
 - `WeaponIcon`
 - `DealLethalDamage`
-- `AmmoGuidance`
+- `AutoGuidance`
 - `WallPenetration`
-- damage multipliers already supported in `HyGuns.Settings`
+- damage modifiers already supported in `HyGuns.Settings`
 
 ### After (`3.6.0`)
 

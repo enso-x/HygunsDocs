@@ -91,13 +91,27 @@ Typical weapon structure:
         "Count": 1,
         "Damage": 17
       },
-      "DamageMultipliers": {
-        "Head": 1.5,
-        "Body": 1.0,
-        "Fallback": 1.0
+      "DamageModifier": {
+        "Type": "MULTIPLY",
+        "Value": 1.0
       },
-      "AmmoGuidance": {
+      "DamageModifiers": {
+        "Head": {
+          "Type": "MULTIPLY",
+          "Value": 1.5
+        },
+        "Body": {
+          "Type": "MULTIPLY",
+          "Value": 1.0
+        },
+        "*": {
+          "Type": "MULTIPLY",
+          "Value": 1.0
+        }
+      },
+      "AutoGuidance": {
         "Enabled": false,
+        "EffectId": null,
         "AffectsPlayers": false,
         "ConeDegrees": 25.0,
         "MaxDistance": 80.0,
@@ -290,10 +304,44 @@ Runtime fallbacks:
 - `Count = 1`
 - `Damage = 15`
 
-### `DamageMultipliers`
+### `DamageModifier`
 
 Nested object:
-- `HyGuns.Settings.DamageMultipliers`
+- `HyGuns.Settings.DamageModifier`
+
+Supported fields:
+
+- `Type`
+- `Value`
+
+Purpose:
+- applies one final damage modification to the base projectile damage before hit-part modifiers are evaluated
+
+Supported `Type` values:
+- `ADDITIVE`
+- `MULTIPLY`
+- `STATIC`
+
+Examples:
+
+```json
+"DamageModifier": {
+  "Type": "MULTIPLY",
+  "Value": 0.5
+}
+```
+
+```json
+"DamageModifier": {
+  "Type": "STATIC",
+  "Value": 0
+}
+```
+
+### `DamageModifiers`
+
+Nested object:
+- `HyGuns.Settings.DamageModifiers`
 
 Supported fields:
 
@@ -302,19 +350,24 @@ Supported fields:
 - `Fallback`
 - `*` alias for `Fallback`
 
-Defaults:
-- `Head = 1.5`
-- `Body = 1.0`
-- `Fallback = 1.0`
+Each hit-part entry uses the same `DamageModifier` object format:
+- `Type`
+- `Value`
 
-### `AmmoGuidance`
+Defaults:
+- `Head = MULTIPLY 1.5`
+- `Body = MULTIPLY 1.0`
+- `Fallback = MULTIPLY 1.0`
+
+### `AutoGuidance`
 
 Nested object:
-- `HyGuns.Settings.AmmoGuidance`
+- `HyGuns.Settings.AutoGuidance`
 
 Supported fields:
 
 - `Enabled`
+- `EffectId`
 - `AffectsPlayers`
 - `ConeDegrees`
 - `MaxDistance`
@@ -322,10 +375,16 @@ Supported fields:
 
 Defaults:
 - `Enabled = false`
+- `EffectId = null`
 - `AffectsPlayers = false`
 - `ConeDegrees = 25.0`
 - `MaxDistance = 80.0`
 - `TurnRate = 240.0`
+
+Behavior:
+- if `EffectId` is set, guided projectiles first try to target the nearest valid entity with that entity effect;
+- if no matching marked target is found, guidance falls back to the normal nearest target inside the lock cone;
+- if `EffectId` is not set, only the normal lock-cone targeting mode is used.
 
 ### `WallPenetration`
 
@@ -394,8 +453,9 @@ Supported override fields:
 - `Ammo`
 - `Fire`
 - `Projectiles`
-- `DamageMultipliers`
-- `AmmoGuidance`
+- `DamageModifier`
+- `DamageModifiers`
+- `AutoGuidance`
 - `WallPenetration`
 
 Notes:
@@ -486,9 +546,10 @@ Useful runtime defaults:
 - projectile count fallback: `1`
 - projectile spread fallback: `0.075`
 - fire cooldown fallback: `0.0`
-- `DamageMultipliers`: `Head 1.5`, `Body 1.0`, `Fallback 1.0`
+- `DamageModifier`: none by default
+- `DamageModifiers`: `Head MULTIPLY 1.5`, `Body MULTIPLY 1.0`, `Fallback MULTIPLY 1.0`
 - `AmmoSave`: `Enabled false`, `Chance 0.0`
-- `AmmoGuidance`: `Enabled false`, `AffectsPlayers false`, `ConeDegrees 25.0`, `MaxDistance 80.0`, `TurnRate 240.0`
+- `AutoGuidance`: `Enabled false`, `EffectId null`, `AffectsPlayers false`, `ConeDegrees 25.0`, `MaxDistance 80.0`, `TurnRate 240.0`
 - `WallPenetration`: `Enabled false`, `Blocks 1.0`, `DamageReductionModifier 0.0`, `DamageReductionDistance 0.5`
 
 ## Override Priority

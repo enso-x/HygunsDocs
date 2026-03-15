@@ -1,102 +1,43 @@
 # HyGuns
 
-HyGuns is a configurable firearm mod framework for Hytale content packs.
+HyGuns is a configurable firearm framework for Hytale content packs.
 
-It supports:
+It gives you a full gun and ammo pipeline instead of a single hardcoded weapon set. You can build pistols, rifles, shotguns, sniper rifles, flamethrowers, special ammo variants, custom projectile behavior, and ammo-driven weapon logic inside your own pack.
 
-- custom guns
-- custom ammo types
-- ammo-based weapon overrides
-- ammo selection UI
-- projectile customization
-- on-hit ammo effects
-- wall penetration
-- auto-guided ammo
-- repair flow and repair kit content
+## Features
 
-## Main Features
+- Custom guns with configurable magazine, reload, recoil, spread, damage, burst, and fire cooldown settings
+- Custom ammo items with their own icons, ammo families, weapon class restrictions, and stack behavior
+- Ammo selection UI for weapons that support multiple ammo variants
+- Ammo-based weapon overrides for damage, spread, projectile count, penetration, fire cooldown, and more
+- Custom projectile configs, including guided projectiles and wall penetration
+- Ammo hit interactions for special effects such as teleport, status effects, and other scripted impact behavior
+- Repair flow for weapons, including repair kit content
 
-- Weapons use a clean nested settings format under `HyGuns.Settings`
-- Ammo is configured directly on ammo items through `HyGuns.AmmoSettings`
-- Special ammo can override damage, spread, wall penetration, fire cooldown, and more
-- Ammo items can execute impact interactions like status effects or teleport behavior
+## For Content Creators
 
-## Important Format Note
+HyGuns is built for pack authors who want to create their own weapons instead of editing source code.
 
-For normal weapon fire-rate behavior, configure both:
-
-- `Interactions.Primary.Cooldown.Cooldown`
-- `HyGuns.Settings.Fire.Cooldown`
-
-Recommended rule:
-- keep both values equal on the base weapon
-- use ammo overrides only when special ammo should add extra server-side delay
+- Weapon settings live under `HyGuns.Settings`
+- Ammo settings live under `HyGuns.AmmoSettings`
+- Special ammo can change how the same weapon behaves without duplicating the weapon item
 
 ## Documentation
 
-Full documentation:
-- `README.md`
-- `docs/QUICK_START.md`
-- `docs/HYGUNS_CONTENT_REFERENCE.md`
-- `docs/MIGRATION_GUIDE_v3.6.0.md`
-- `docs/CHANGELOG_v3.6.0.md`
+Full documentation, setup guides, migration notes, and setting reference:
 
-Suggested public docs link:
-- `https://github.com/<your-name>/<your-docs-repo>`
+- [HyGuns Wiki](https://github.com/enso-x/HygunsDocs/wiki/)
 
-## Minimal Weapon Example
+The wiki includes:
 
-```json
-{
-  "Interactions": {
-    "Primary": {
-      "Cooldown": {
-        "Cooldown": 0.1
-      },
-      "RequireNewClick": false,
-      "Interactions": [
-        {
-          "Type": "Hyguns_Shoot"
-        }
-      ]
-    }
-  },
-  "HyGuns": {
-    "Settings": {
-      "Ammo": {
-        "Family": "Bullet",
-        "WeaponClass": ["Rifle"],
-        "Capacity": 30,
-        "Reload": {
-          "Time": 2.0,
-          "Amount": 30
-        }
-      },
-      "Fire": {
-        "Cooldown": 0.1
-      },
-      "Projectiles": {
-        "ConfigId": "Hyguns_Projectile_Config_Bullet",
-        "Count": 1,
-        "Spread": 0.02,
-        "Damage": 10
-      }
-    }
-  }
-}
-```
+- Quick start setup
+- Full weapon setting reference
+- Full ammo setting reference
+- Migration guide for `3.5.2 -> 3.6.0`
+- Changelog for `3.6.0`
 
-## Minimal Ammo Example
+## Version Notes
 
-```json
-{
-  "Quality": "Common",
-  "HyGuns": {
-    "AmmoSettings": {
-      "Family": "Bullet",
-      "WeaponClass": "Rifle",
-      "Icon": "Ammo/Ammo_Rifle.png"
-    }
-  }
-}
-```
+Current documented format is based on `v3.6.0`.
+
+If you are updating older content, check the migration guide in the wiki before moving weapons or ammo configs to the new format.

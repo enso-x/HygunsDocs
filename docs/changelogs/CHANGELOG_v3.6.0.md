@@ -47,7 +47,7 @@
 - Fire-rate values moved into `HyGuns.Settings.Fire`.
 - Projectile-related values moved into `HyGuns.Settings.Projectiles`.
 - Reload values moved into `HyGuns.Settings.Ammo.Reload`.
-- Existing nested systems from previous versions such as `AmmoGuidance` and `WallPenetration` continue to live under `HyGuns.Settings`.
+- Existing nested systems from previous versions such as `AutoGuidance` and `WallPenetration` continue to live under `HyGuns.Settings`.
 
 Supported keys in `HyGuns.Settings.Ammo`:
 - `Family`
