@@ -1,5 +1,7 @@
 # HyGuns Content Reference
 
+> This page describes the old `3.6.x` format (`HyGuns.Settings`, `SettingsOverrides`). HyGuns Plugin `5.x` and later do not read it. For current weapons use the [Quick Start](./QUICK_START.md) and the [JSON Assets Guide](https://github.com/enso-x/HygunsDocs/wiki/JSON-Assets-guide).
+
 Complete reference for weapon settings and ammo settings in HyGuns `v3.6.0`.
 
 This document lists all currently supported weapon settings, ammo settings, nested sections, aliases, defaults, and supported ammo interaction handlers.

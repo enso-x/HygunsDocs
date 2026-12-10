@@ -60,7 +60,7 @@ Gun parts (bolts, magazines, slides) now move in first person on the AK-74M, AK-
 
 ### Platform and Manifest
 
-Updated the pack and server compatibility to `8.0.0` / `>=0.8.0 <0.9.0` and raised the HyGuns Plugin dependency to `>=8.0.0`. An `0.8` server refuses the old `0.7` range. The new range accepts every `0.8.x` release.
+Updated the pack and server compatibility to `8.0.0` / `>=0.8.0 <0.9.0` and raised the HyGuns Plugin dependency to `>=8.0.0`. An `0.8` server logs a SEVERE warning for the old `0.7` range. The new range accepts every `0.8.x` release.
 
 ### Cleanup
 
