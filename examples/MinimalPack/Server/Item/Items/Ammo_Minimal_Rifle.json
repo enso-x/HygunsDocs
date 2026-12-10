@@ -1,0 +1,25 @@
+{
+  "TranslationProperties": {
+    "Name": "Minimal Rifle Ammo"
+  },
+  "Quality": "Common",
+  "PlayerAnimationsId": "Item",
+  "Model": "Items/Weapons/Arrow/Arrow.blockymodel",
+  "Texture": "Items/Weapons/Arrow/Iron_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Weapon_Arrow_Iron.png",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [45, 90, 0],
+    "Translation": [-25, -25]
+  },
+  "MaxStack": 250,
+  "Tags": {
+    "Type": ["Ammo"]
+  },
+  "HyGuns": {
+    "AmmoSettings": {
+      "Family": "Bullet",
+      "WeaponClass": "Rifle"
+    }
+  }
+}

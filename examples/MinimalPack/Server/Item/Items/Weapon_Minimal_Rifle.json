@@ -1,0 +1,106 @@
+{
+  "TranslationProperties": {
+    "Name": "Minimal Rifle"
+  },
+  "Icon": "Icons/ItemsGenerated/Template_Rifle.png",
+  "Model": "Items/Hypixel/Minigames/GunPvP/Weapons/Assault_Rifles/Assault_Rifle.blockymodel",
+  "Texture": "Items/Hypixel/Minigames/GunPvP/Weapons/Assault_Rifles/Assault_Rifle_Texture.png",
+  "MaxStack": 1,
+  "Scale": 1,
+  "PlayerAnimationsId": "Rifle",
+  "IconProperties": {
+    "Scale": 0.37,
+    "Translation": [-3.6, -20.4],
+    "Rotation": [315, 90, 0]
+  },
+  "Quality": "Rare",
+  "Utility": {
+    "Compatible": true
+  },
+  "MaxDurability": 600,
+  "Interactions": {
+    "Primary": {
+      "Cooldown": {
+        "Cooldown": 0.1
+      },
+      "RequireNewClick": false,
+      "Interactions": [
+        {
+          "Type": "Hyguns_CanShoot",
+          "Next": {
+            "Type": "Hyguns_Shoot",
+            "Failed": "Gun_Shoot_Fail",
+            "Effects": {
+              "WorldSoundEventId": "SFX_Rifle_Fire",
+              "LocalSoundEventId": "SFX_Rifle_Fire_Local",
+              "ItemAnimationId": "Shoot",
+              "CameraEffect": "Handgun_Shoot"
+            }
+          }
+        }
+      ]
+    },
+    "Ability3": {
+      "Interactions": [
+        {
+          "Type": "Charging",
+          "DisplayProgress": false,
+          "AllowIndefiniteHold": false,
+          "Next": {
+            "0": {
+              "Type": "Hyguns_Reload",
+              "Effects": {
+                "ItemAnimationId": "Interact",
+                "LocalSoundEventId": "Template_Rifle_Reload",
+                "WorldSoundEventId": "Template_Rifle_Reload"
+              }
+            },
+            "0.25": {
+              "Type": "OpenCustomUI",
+              "Page": {
+                "Id": "AmmoSelection"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "SwapTo": {
+      "Interactions": [
+        {
+          "Type": "Simple",
+          "Effects": {
+            "WorldSoundEventId": "Template_Rifle_Equip",
+            "LocalSoundEventId": "Template_Rifle_Equip"
+          }
+        }
+      ]
+    }
+  },
+  "WeaponCustomHUD": {
+    "Enabled": true,
+    "Preset": "MinimalRifle"
+  },
+  "HyGuns": {
+    "WeaponSettings": {
+      "Ammo": {
+        "Family": "Bullet",
+        "WeaponClass": ["Rifle"],
+        "Capacity": 30,
+        "Reload": {
+          "Time": 1.2,
+          "Amount": 30
+        }
+      },
+      "Fire": {
+        "Cooldown": 0.1
+      },
+      "Projectiles": {
+        "ConfigId": "Hyguns_Projectile_Config_Bullet",
+        "Count": 1,
+        "Spread": 0.02,
+        "Damage": 10
+      }
+    }
+  }
+}

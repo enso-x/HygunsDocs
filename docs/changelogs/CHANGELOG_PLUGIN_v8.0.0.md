@@ -30,7 +30,7 @@ Update 8 moved NPC data from `NPCEntity` to `NPCComponent`. `NpcAmmoResolver`, `
 
 Updated HyGuns Plugin to `8.0.0`, the supported server range to `>=0.8.0 <0.9.0`, the required WeaponCustomHUD version to `>=1.3.0`, and the embedded EnsCore library to `1.3.0`.
 
-The new server range accepts every `0.8.x` release and refuses `0.7.x`.
+The new server range matches every `0.8.x` release and excludes `0.7.x`.
 
 ## Fixed
 

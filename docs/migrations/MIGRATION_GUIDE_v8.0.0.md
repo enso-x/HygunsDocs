@@ -39,7 +39,7 @@ After the first start, check the server log for HyGuns asset or WorldGen errors.
 
 ## 3. Update your pack manifest
 
-An `0.8` server refuses a mod whose `ServerVersion` still says `>=0.7.0 <0.8.0`.
+An `0.8` server warns about every mod whose `ServerVersion` still says `>=0.7.0 <0.8.0` and logs a SEVERE line for it. The mod still loads, but it was not made for this server.
 
 Set the new range and the new plugin version in your pack `manifest.json`:
 
@@ -53,7 +53,7 @@ Set the new range and the new plugin version in your pack `manifest.json`:
 ```
 
 Notes:
-- this range accepts every `0.8.x` release and refuses `0.7.x`;
+- this range matches every `0.8.x` release and excludes `0.7.x`;
 - if your pack reuses models, clips or sounds from the HyGuns content pack, also depend on `TheScar:HyGuns` `>=8.0.0`.
 
 ## 4. Make third-person clips carry the gun parts

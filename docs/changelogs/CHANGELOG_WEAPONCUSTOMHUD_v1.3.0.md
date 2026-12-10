@@ -16,7 +16,7 @@ The old executor was a single thread, so two asset refreshes could never overlap
 
 Updated WeaponCustomHUD to `1.3.0`, the supported server range from `>=0.7.0 <0.8.0` to `>=0.8.0 <0.9.0`, and the embedded EnsCore library to `1.3.0`.
 
-The new server range accepts every `0.8.x` release and refuses `0.7.x`.
+The new server range matches every `0.8.x` release and excludes `0.7.x`.
 
 ## Compatibility Notes
 

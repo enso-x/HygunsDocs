@@ -1,0 +1,35 @@
+{
+  "OverrideRuneAbilities": true,
+  "Abilities": {
+    "Primary": {
+      "Display": true,
+      "Enabled": {
+        "Default": true,
+        "Reloading": false
+      },
+      "Icons": "WeaponCustomHUD/Icons/ShootAbility.png",
+      "Cooldown": "FireDelay"
+    },
+    "Secondary": {
+      "Display": false
+    },
+    "Ability1": {
+      "Display": false
+    },
+    "Ability2": {
+      "Display": false
+    },
+    "Ability3": {
+      "Display": true,
+      "Enabled": {
+        "Default": true,
+        "Reloading": false
+      },
+      "Icons": "WeaponCustomHUD/Icons/ReloadAbility.png",
+      "Cooldown": "Reloading"
+    },
+    "Use": {
+      "Display": false
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "Group": "Example",
+  "Name": "MinimalPack",
+  "Version": "1.0.0",
+  "Description": "Smallest HyGuns pack: one rifle, one ammo and one WeaponCustomHUD preset.",
+  "Authors": [
+    {
+      "Name": "EnsoX",
+      "Email": "",
+      "Url": ""
+    }
+  ],
+  "ServerVersion": ">=0.8.0 <0.9.0",
+  "Dependencies": {
+    "thescar:HygunsPlugin": ">=8.0.0",
+    "EnsoX:WeaponCustomHUD": ">=1.3.0"
+  },
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true
+}
