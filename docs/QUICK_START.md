@@ -5,6 +5,26 @@ This page is the short version of the HyGuns content format.
 If you want the full format reference, use:
 - [Full Content Reference](./HYGUNS_CONTENT_REFERENCE.md)
 
+## Requirements
+
+For HyGuns `8.0.0`:
+
+- Hytale Server `>=0.8.0 <0.9.0`
+- Java `25`
+- HyGuns Plugin `8.0.0`
+- WeaponCustomHUD `>=1.3.0`
+
+Your pack `manifest.json` should declare:
+
+```json
+{
+  "ServerVersion": ">=0.8.0 <0.9.0",
+  "Dependencies": {
+    "thescar:HygunsPlugin": ">=8.0.0"
+  }
+}
+```
+
 ## 1. Basic Weapon
 
 Minimal working weapon:
@@ -129,8 +149,22 @@ Recommended reload input pattern:
 }
 ```
 
-## 7. Full Docs
+## 7. Weapon Animations
+
+Gun parts (bolt, magazine, slide) follow the tracks of the `ThirdPerson` clip, in first person too.
+
+Keep these rules for every animation entry that moves gun parts:
+
+- the `ThirdPerson` clip carries the gun-part tracks
+- the `ThirdPerson` clip is at least as long as the `FirstPerson` clip
+- track names match the model part names exactly, including case
+
+Details and examples:
+- [Migration Guide v7.x -> v8.0.0](./migrations/MIGRATION_GUIDE_v8.0.0.md)
+
+## 8. Full Docs
 
 For the complete list of fields, defaults, aliases, and ammo interaction handlers:
 - [Full Content Reference](./HYGUNS_CONTENT_REFERENCE.md)
 - [Migration Guide](./MIGRATION_GUIDE_v3.6.0.md)
+- [Migration Guide v7.x -> v8.0.0](./migrations/MIGRATION_GUIDE_v8.0.0.md)
