@@ -188,6 +188,80 @@ Recommended reload/selection pattern:
 }
 ```
 
+## Weapon Animation Requirements
+
+These are not inside `HyGuns.Settings` either, but a weapon with moving parts depends on them.
+
+An animation entry in the weapon's animation set (`PlayerAnimationsId`) looks like this:
+
+```json
+"Reload": {
+  "FirstPerson": "Characters/Animations/Items/Dual_Handed/Assault_Rifle_Animations/AK_Series_Rifles_Animations/Reload_AK_FPS.blockyanim",
+  "ThirdPerson": "Characters/Animations/Items/Dual_Handed/Assault_Rifle_Animations/AK_Series_Rifles_Animations/Reload_AK_ThirdPerson.blockyanim",
+  "BlendingDuration": 0.1,
+  "Speed": 1.5
+}
+```
+
+`ThirdPerson`:
+- moves the gun model's parts (bolt, magazine, slide) in third person and in first person
+- sets the length of the entry, the animation ends when this clip ends
+- is required, an entry without it plays nothing
+
+`FirstPerson`:
+- moves the first-person arms only
+
+`ThirdPersonMoving`:
+- optional clip used while the player moves
+- needs the same gun-part tracks as `ThirdPerson`
+
+`Speed`:
+- shared by both views
+
+Rules:
+- put the gun-part tracks into the `ThirdPerson` clip, with the same keyframes as in the `FirstPerson` clip
+- keep the `ThirdPerson` clip at least as long as the `FirstPerson` clip
+- do not use a first-person (`_FPS`) clip as `ThirdPerson`
+
+Part names:
+- a track moves the model part with the same name
+- names are matched case-sensitively, `slide` does not move `Slide`
+- part names used by the shared HyGuns clips: `Slide`, `Magazine`, `Barrel`, `MuzzleBrake`, `BOLT`, `MAGAZINE`, `MAGAZINE_HAND`, `MAG_RELEASE`
+
+Reload interactions select the entry through `Effects`:
+
+```json
+{
+  "Type": "Hyguns_Reload",
+  "Effects": {
+    "ItemAnimationId": "Reload",
+    "ItemPlayerAnimationsId": "AK74M_Animations"
+  }
+}
+```
+
+Notes:
+- `ItemPlayerAnimationsId` must name an existing animation set, normally the same id as the weapon's `PlayerAnimationsId`.
+- If the set id does not exist, the reload plays no animation.
+
+## Pack Manifest Requirements
+
+For HyGuns `8.0.0` the pack `manifest.json` should declare:
+
+```json
+{
+  "ServerVersion": ">=0.8.0 <0.9.0",
+  "Dependencies": {
+    "thescar:HygunsPlugin": ">=8.0.0"
+  }
+}
+```
+
+Notes:
+- an `0.8` server refuses a mod that still declares the `>=0.7.0 <0.8.0` range
+- HyGuns Plugin `8.0.0` requires Java `25` and the separate WeaponCustomHUD plugin `>=1.3.0`
+- EnsCore `1.3.0` is embedded and is not installed separately
+
 ## Weapon Settings Reference
 
 All HyGuns weapon settings live under:
@@ -624,3 +698,5 @@ HyGuns merges settings in this order:
 - Always set ammo `AmmoSettings.Family` and `AmmoSettings.WeaponClass`.
 - Give every ammo item an `Icon` if you use the HUD or ammo selection page.
 - Use `SettingsOverrides.Fire.Cooldown` only for special ammo behavior.
+- Put the gun-part tracks into the `ThirdPerson` clip and keep it at least as long as the `FirstPerson` clip.
+- Match clip track names and model part names exactly, including case.
